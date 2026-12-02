@@ -1143,7 +1143,7 @@ species_access_rules: dict[str, Rule] = {
             "Slimy Tree",
             "Willow Tree",
             "Swamp Grass",
-        ) & HasAny("Sheep", "Chicken", "Trout", "Guinea Pig", "Progressive DP/Min Bonus"),
+        ) & HasAny("Chicken", "Trout", "Progressive DP/Min Bonus"),
     "Clown Fish":
         Has("Trout") &
         Has("Seaweed")
@@ -1196,10 +1196,6 @@ species_access_rules: dict[str, Rule] = {
             "Buttercup",
             "Sycamore Tree",
             count=2
-        )
-        & HasAny(
-            "Wheat",
-            "Grass Tuft",
         )
         & HasFromListUnique(
             "Daisy",
@@ -1283,9 +1279,7 @@ species_access_rules: dict[str, Rule] = {
         ) & HasAny("Sheep", "Trout", "Guinea Pig", "Progressive DP/Min Bonus"),
     "Toad":
         Has("Lizard")
-        & HasAny(
-            "Jungle Grass",
-        )
+        & Has("Jungle Grass")
         & Has("Butterfly")
         & Has("Button Mushroom")
         & HasAny(
@@ -1295,13 +1289,11 @@ species_access_rules: dict[str, Rule] = {
             "Daisy",
             "Jungle Flower",
         )
-        & HasFromListUnique(
-            "Jungle Grass",
+        & HasAny(
             "Vine Tree",
             "Jungle Plant",
             "Ficus Tree",
-            "Jungle Flower",
-            count=2
+            "Jungle Flower"
         ) & HasAny("Sheep", "Chicken", "Trout", "Guinea Pig", "Progressive DP/Min Bonus"),
     "Toucan":
         Has("Tall Tree") &
@@ -1309,7 +1301,8 @@ species_access_rules: dict[str, Rule] = {
         Has("Chicken") &
         Has("Button Mushroom") &
         Has("Rosemary") &
-        Has("Lizard")
+        Has("Lizard") &
+        Has("Butterfly")
         & HasAny(
             "Tomato Plant",
             "Barley",
@@ -1330,16 +1323,8 @@ species_access_rules: dict[str, Rule] = {
             "Oregano",
             "Buttercup",
         )
-        & HasAny(
-            "Jungle Grass",
-        )
-        & HasFromListUnique(
-            "Jungle Grass",
-            "Vine Tree",
-            "Jungle Plant",
-            "Ficus Tree",
-            "Jungle Flower",
-            count=2
+        & HasAll(
+            "Jungle Grass", "Jungle Flower"
         ),
     "Dove":
         Has("Tall Tree") &

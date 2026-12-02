@@ -66,9 +66,6 @@ def set_item_names_to_id():
     ITEM_NAME_TO_ID["Progressive DP/Min Bonus"] = 70001
     DEFAULT_ITEM_CLASSIFICATIONS["Progressive DP/Min Bonus"] = ItemClassification.progression | ItemClassification.useful
 
-    DEFAULT_ITEM_CLASSIFICATIONS["Filler"] = 90001
-    DEFAULT_ITEM_CLASSIFICATIONS["Filler"] = ItemClassification.filler
-
     #return ITEM_NAME_TO_ID
 
 class EquilinoxItem(Item):
